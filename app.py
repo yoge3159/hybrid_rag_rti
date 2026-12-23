@@ -10,8 +10,21 @@ DB_PATH = BASE_DIR / "RTI_qdrant_hybrid"
 ZIP_PATH = BASE_DIR / "RTI_qdrant_hybrid.zip"
 
 if not DB_PATH.exists():
-    with zipfile.ZipFile(ZIP_PATH, "r") as zip_ref:
-        zip_ref.extractall(BASE_DIR)
+    if not ZIP_PATH.is_file():
+        st.error(
+            "The RTI knowledge base is missing. "
+            "Make sure RTI_qdrant_hybrid.zip is included in the deployment."
+        )
+        st.stop()
+
+    try:
+        with zipfile.ZipFile(ZIP_PATH, "r") as zip_ref:
+            zip_ref.extractall(BASE_DIR)
+    except (zipfile.BadZipFile, OSError) as error:
+        st.error(
+            f"The RTI knowledge base archive could not be opened: {error}"
+        )
+        st.stop()
 
 
 st.set_page_config(
