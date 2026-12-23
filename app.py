@@ -7,7 +7,7 @@ import zipfile
 BASE_DIR = Path(__file__).resolve().parent
 
 DB_PATH = BASE_DIR / "RTI_qdrant_hybrid"
-ZIP_PATH = BASE_DIR / "RTI_qdrant_hybrid.zip"
+ZIP_PATH = BASE_DIR / "Rag_Proj_demo.zip"
 
 if not DB_PATH.exists():
     with zipfile.ZipFile(ZIP_PATH, "r") as zip_ref:
